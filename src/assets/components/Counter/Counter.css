@@ -1,0 +1,119 @@
+/* Counter.css */
+
+/* Container styles */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Counter text */
+.counter-text {
+  font-size: clamp(20px, 5vw, 32px);
+  font-weight: bold;
+  animation: popIn 0.4s ease;
+  user-select: none;
+}
+
+/* Buttons container */
+.counter-button {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Button base style */
+.counter-button button {
+  flex: 1 1 auto;
+  min-width: 80px;
+  padding: 12px 18px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover + Active effects */
+.counter-button button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.counter-button button:active {
+  transform: scale(0.95);
+}
+
+/* Increment button */
+.btn-increment {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+/* Reset button */
+.btn-reset {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #222;
+}
+
+/* Decrement button (matches your spelling) */
+.btn-decremet {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .container {
+    padding: 16px;
+    gap: 16px;
+  }
+  .counter-button {
+    gap: 8px;
+  }
+  .counter-button button {
+    min-width: 60px;
+    font-size: 16px;
+    padding: 10px 14px;
+  }
+  .counter-text {
+    font-size: 22px;
+  }
+}
